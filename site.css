@@ -305,3 +305,18 @@ footer { background:#0a0e1a; padding:28px 4%; display:flex; justify-content:spac
 
 /* menu déroulant long : défilement */
 .nav-dd-menu { max-height:calc(100vh - 90px); overflow-y:auto; }
+
+.duo figure { position:relative; }
+.step-n { position:absolute; top:10px; left:10px; z-index:2; width:40px; height:40px; border-radius:50%; background:var(--blue); color:#fff; font-weight:800; font-size:20px; display:flex; align-items:center; justify-content:center; box-shadow:0 2px 8px rgba(0,0,0,.35); border:2px solid #fff; pointer-events:none; }
+
+.vid { max-width:340px; margin:26px auto 6px; }
+.vid video { width:100%; height:auto; display:block; border-radius:12px; background:#000; }
+.vid figcaption { font-size:13px; color:var(--t2); text-align:center; padding:9px 4px 0; line-height:1.5; }
+
+.duo figcaption a{color:var(--blue);font-weight:600;text-decoration:underline}
+
+.trio { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; max-width:1040px; margin:26px auto 0; }
+.trio figure { margin:0; }
+.trio .m-ph { display:block; aspect-ratio:4/3; border-radius:12px; overflow:hidden; }
+.trio figcaption { font-size:13px; color:var(--t2); text-align:center; padding:9px 4px 0; line-height:1.5; }
+@media (max-width:760px) { .trio { grid-template-columns:1fr; max-width:520px; } }

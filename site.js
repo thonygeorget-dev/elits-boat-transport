@@ -36,6 +36,7 @@ document.getElementById("btnEnvoyer").addEventListener("click", function() {
   var nom  = document.getElementById("fNom").value.trim();
   var pre  = document.getElementById("fPre").value.trim();
   var mail = document.getElementById("fMail").value.trim();
+  var tel  = document.getElementById("fTel").value.trim();
   var dep  = document.getElementById("fDep").value.trim();
   var arr  = document.getElementById("fArr").value.trim();
   var type = document.getElementById("fType").value;
@@ -46,6 +47,10 @@ document.getElementById("btnEnvoyer").addEventListener("click", function() {
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) {
     alert("Merci de vérifier votre adresse e-mail : elle semble incorrecte.");
+    return;
+  }
+  if (tel && tel.replace(/\D/g, "").length < 10) {
+    alert("Merci de vérifier votre numéro de téléphone : il semble incomplet.");
     return;
   }
   var adr  = document.getElementById("fAdr").value.trim();
@@ -87,16 +92,17 @@ document.getElementById("btnEnvoyer").addEventListener("click", function() {
     "Nom": nom,
     "Prénom": pre,
     "email": mail,
+    "Téléphone": tel || "non renseigné",
     "Adresse": adr || "non renseignée",
     "Lieu de prise en charge": dep,
     "Lieu de livraison": arr,
-    "Mise à l'eau / sortie d'eau au lieu de prise en charge": eauD,
-    "Mise à l'eau / sortie d'eau au lieu de livraison": eauA,
-    "Nombre de forfaits mise à l'eau / sortie d'eau": nEau + " x 40 €",
+    "Sortie d'eau au lieu de prise en charge": eauD,
+    "Mise à l'eau au lieu de livraison": eauA,
+    "Nombre de forfaits sortie d'eau / mise à l'eau": nEau + " x 40 €",
     "Manutention sur bers au lieu de prise en charge": bersD,
     "Manutention sur bers au lieu de livraison": bersA,
     "Nombre de forfaits manutention sur bers": nBers + " x 40 €",
-    "Forfait d'arrimage du bateau (obligatoire)": "40 € - mise sur remorque et sanglage",
+    "Forfait d'arrimage du bateau (obligatoire)": "40 € - mise sur remorque, sanglage, calage et désarrimage",
     "Forfait prise en charge (aller chercher et ramener le bateau au ponton)": prise,
     "Type de bateau": type,
     "Longueur (m)": lon,
