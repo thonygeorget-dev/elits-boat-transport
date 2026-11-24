@@ -320,3 +320,7 @@ footer { background:#0a0e1a; padding:28px 4%; display:flex; justify-content:spac
 .trio .m-ph { display:block; aspect-ratio:4/3; border-radius:12px; overflow:hidden; }
 .trio figcaption { font-size:13px; color:var(--t2); text-align:center; padding:9px 4px 0; line-height:1.5; }
 @media (max-width:760px) { .trio { grid-template-columns:1fr; max-width:520px; } }
+
+/* Bandeau : onglets Missions / Blog / Qui sommes-nous */
+@media (max-width:1380px) { .nav-links { gap:15px; } .nav-links > a[href$="#dimensions"] { display:none; } }
+@media (max-width:1060px) { .nav-links > a[href="/a-propos-elits-boat-transport"], .nav-links > a[href="/missions-transport-bateau"] { display:none; } }
